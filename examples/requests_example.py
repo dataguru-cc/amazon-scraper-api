@@ -1,6 +1,7 @@
 """Amazon scraper API: requests example.
 
 Runs DataGuru's Amazon APIs and prints the JSON they return:
+  - Amazon Appstore: $0.0012 per successful request ($1.20 per 1,000)
   - Amazon Best Sellers: $0.0012 per successful request ($1.20 per 1,000)
   - Amazon Keyword Search: $0.0012 per successful request ($1.20 per 1,000)
   - Amazon Product Search: $0.0012 per successful request ($1.20 per 1,000)
@@ -11,7 +12,7 @@ Setup:
 
 Run:
     python examples/requests_example.py
-    python examples/requests_example.py amazon-bestsellers
+    python examples/requests_example.py amazon-appstore
 """
 import json
 import os
@@ -26,6 +27,15 @@ API_KEY = os.environ.get("DATAGURU_API_KEY") or sys.exit("Set DATAGURU_API_KEY (
 # JSON body as each endpoint expects. "from" means the input URL is taken from another API's results.
 # Entries marked needs_input hold a placeholder value: replace it, then run that API by name.
 CALLS = {
+    "amazon-appstore": {
+        "name": "Amazon Appstore",
+        "method": "POST",
+        "url": "https://api.dataguru.cc/api/v1/amazon/appstore",
+        "query": {},
+        "body": {
+            "product_url": "https://www.amazon.com/Netflix-Inc/dp/B005ZXWMUS"
+        }
+    },
     "amazon-bestsellers": {
         "name": "Amazon Best Sellers",
         "method": "POST",

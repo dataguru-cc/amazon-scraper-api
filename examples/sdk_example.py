@@ -1,6 +1,7 @@
 """Amazon scraper API: DataGuru Python SDK example.
 
 Runs DataGuru's Amazon APIs and prints the JSON they return:
+  - Amazon Appstore: $0.0012 per successful request ($1.20 per 1,000)
   - Amazon Best Sellers: $0.0012 per successful request ($1.20 per 1,000)
   - Amazon Keyword Search: $0.0012 per successful request ($1.20 per 1,000)
   - Amazon Product Search: $0.0012 per successful request ($1.20 per 1,000)
@@ -11,13 +12,21 @@ Setup:
 
 Run:
     python examples/sdk_example.py            # every API below
-    python examples/sdk_example.py amazon-bestsellers
+    python examples/sdk_example.py amazon-appstore
 """
 import json
 import sys
 from pathlib import Path
 
 from dataguru import DataGuru, DataGuruError
+
+def amazon_appstore(dg):
+    """Amazon Appstore: Scrape an Amazon Appstore (MAS) app listing for title, price, developer info, permissions, screenshots and technical details."""
+    return dg.call(
+        "amazon-appstore",
+        product_url="https://www.amazon.com/Netflix-Inc/dp/B005ZXWMUS",
+    )
+
 
 def amazon_bestsellers(dg):
     """Amazon Best Sellers: Get the current Amazon Best Sellers ranking for a category, with rank, title, price and rating."""
@@ -44,11 +53,12 @@ def amazon_products_search(dg):
 
 
 EXAMPLES = {
+    "amazon-appstore": amazon_appstore,
     "amazon-bestsellers": amazon_bestsellers,
     "amazon-keyword-search": amazon_keyword_search,
     "amazon-products-search": amazon_products_search,
 }
-DEFAULT = ['amazon-bestsellers', 'amazon-keyword-search', 'amazon-products-search']
+DEFAULT = ['amazon-appstore', 'amazon-bestsellers', 'amazon-keyword-search', 'amazon-products-search']
 
 
 def main(names):

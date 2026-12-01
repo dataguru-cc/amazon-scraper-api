@@ -1,6 +1,7 @@
 """Amazon scraper API: asyncio + httpx example.
 
 Runs DataGuru's Amazon APIs and prints the JSON they return:
+  - Amazon Appstore: $0.0012 per successful request ($1.20 per 1,000)
   - Amazon Best Sellers: $0.0012 per successful request ($1.20 per 1,000)
   - Amazon Keyword Search: $0.0012 per successful request ($1.20 per 1,000)
   - Amazon Product Search: $0.0012 per successful request ($1.20 per 1,000)
@@ -11,7 +12,7 @@ Setup:
 
 Run:
     python examples/async_example.py
-    python examples/async_example.py amazon-bestsellers
+    python examples/async_example.py amazon-appstore
 """
 import asyncio
 import json
@@ -26,6 +27,15 @@ CONCURRENCY = 4  # requests in flight at once; stay within your plan's rate limi
 
 # Entries marked needs_input hold a placeholder value: replace it, then run that API by name.
 CALLS = {
+    "amazon-appstore": {
+        "name": "Amazon Appstore",
+        "method": "POST",
+        "url": "https://api.dataguru.cc/api/v1/amazon/appstore",
+        "query": {},
+        "body": {
+            "product_url": "https://www.amazon.com/Netflix-Inc/dp/B005ZXWMUS"
+        }
+    },
     "amazon-bestsellers": {
         "name": "Amazon Best Sellers",
         "method": "POST",
