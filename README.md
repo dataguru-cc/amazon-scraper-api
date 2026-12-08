@@ -11,7 +11,7 @@ Scrape Amazon with a JSON API. This repo has working Python examples for DataGur
 | [Amazon Appstore](#amazon-appstore) | Scrape an Amazon Appstore (MAS) app listing for title, price, developer info, permissions, screenshots and technical details. | $0.0012 | [https://dataguru.cc/apis/amazon-appstore/](https://dataguru.cc/apis/amazon-appstore/) |
 | [Amazon Best Sellers](#amazon-best-sellers) | Get the current Amazon Best Sellers ranking for a category, with rank, title, price and rating. | $0.0012 | [https://dataguru.cc/apis/amazon-bestsellers/](https://dataguru.cc/apis/amazon-bestsellers/) |
 | [Amazon Keyword Search](#amazon-keyword-search) | Search Amazon by keyword and get matching products with titles, prices, ratings and review counts. | $0.0012 | [https://dataguru.cc/apis/amazon-keyword-search/](https://dataguru.cc/apis/amazon-keyword-search/) |
-| [Amazon Product Search](#amazon-product-search) | Search for products on Amazon with prices, ratings, and reviews. | $0.0012 | [https://dataguru.cc/apis/amazon-products-search/](https://dataguru.cc/apis/amazon-products-search/) |
+| [Amazon Product Search](#amazon-product-search) | Get an Amazon product's price, rating, reviews, variants and seller from its product URL. | $0.0012 | [https://dataguru.cc/apis/amazon-products-search/](https://dataguru.cc/apis/amazon-products-search/) |
 
 ## Quick start
 
@@ -240,7 +240,7 @@ Values are type placeholders from the API's published schema, not real data.
 
 ### Amazon Product Search
 
-Search for products on Amazon with prices, ratings, and reviews.
+Get an Amazon product's price, rating, reviews, variants and seller from its product URL.
 
 - Endpoint: `POST https://api.dataguru.cc/api/v1/amazon/products/search`
 - Price: $0.0012 per successful request ($1.20 per 1,000)
