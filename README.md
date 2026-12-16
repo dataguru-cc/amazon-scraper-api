@@ -71,36 +71,52 @@ Values are type placeholders from the API's published schema, not real data.
 
 ```json
 {
-  "title": "string",
-  "asin": "string",
-  "url": "https://example.com/...",
-  "location": "string",
-  "price": "string",
-  "price_symbol": "string",
-  "age_rating": "string",
-  "cta": "string",
-  "technical_details": {},
-  "size": "string",
-  "version": "string",
-  "minimum_operating_system": "string",
-  "approximate_download_time": "string",
-  "developer_name": "string",
-  "developer_email": "user@example.com",
-  "developer_more_apps_url": "https://example.com/...",
-  "privacy_policy_url": "https://example.com/...",
-  "privacy_summary": "string",
-  "description": "string",
+  "title": "Onvation Installer",
+  "asin": "B0FKBXFQKC",
+  "url": "https://www.amazon.com/dp/B0FKBXFQKC",
+  "location": "Council B... 51502",
+  "price": "$5.00",
+  "price_symbol": "$",
+  "age_rating": "All Ages",
+  "cta": "Get App",
+  "technical_details": {
+    "Size": "3.5MB",
+    "Version": "1.4.4",
+    "Developed By": "Mitchell Mitchell",
+    "Minimum Operating System": "Android 5.0",
+    "Approximate Download Time": "Less than 30 seconds"
+  },
+  "size": "3.5MB",
+  "version": "1.4.4",
+  "minimum_operating_system": "Android 5.0",
+  "approximate_download_time": "Less than 30 seconds",
+  "developer_name": "Mitchell Mitchell",
+  "developer_email": "name@example.com",
+  "developer_more_apps_url": "https://www.amazon.com/gp/search?index=mobile-apps&field-brandtextbin=Mitchell+Mitchell&search-type=ss",
+  "privacy_policy_url": "https://www.kcprofessional.com/en-us/privacy-policy",
+  "privacy_summary": "Developer has indicated that this app does not collect or transfer user data to third parties. To learn more, visit the developer’s privacy policy .",
+  "description": "Onvation Installer App: Simplifying Smart Restroom Installations Discover the convenience of installing Kimberly-Clark's intelligent restroom systems right from your smartphone with the Onvation Installer app. This app is an essential tool for installers, streamlining the setup process of smart restrooms at your fingertips. Key Features: • Mobile Installation: Perform full installations of smart…",
   "feature_bullets": [
-    "string"
+    "Mobile Installation",
+    "Streamlined setup process",
+    "Accessible within the app",
+    "Efficient installation projects",
+    "Smart restroom systems"
   ],
   "permissions": [
-    "string"
+    "Access information about networks",
+    "Access information about Wi-Fi networks",
+    "Required to be able to access the camera device",
+    "Open network sockets"
   ],
-  "main_image": "string",
+  "main_image": "https://m.media-amazon.com/images/I/51NOO2MAPJL.png",
   "screenshots": [
-    "string"
+    "https://m.media-amazon.com/images/I/81b+q2PR0kL._SL500_.png",
+    "https://m.media-amazon.com/images/I/71ue8B00uyL._SL500_.png",
+    "https://m.media-amazon.com/images/I/71ThNM3HW1L._SL500_.png",
+    "https://m.media-amazon.com/images/I/81G+m0gljsL._SL500_.png",
+    "https://m.media-amazon.com/images/I/917xL1tSO4L._SL500_.png"
   ],
-  "error": "string",
   "_metadata": {
     "request_id": "3f6c1a2e-8b4d-4c1e-9a7f-2d5e6b7c8d9e",
     "execution_time_ms": 842,
@@ -146,27 +162,53 @@ Values are type placeholders from the API's published schema, not real data.
 ```json
 {
   "bestseller_type": "bestsellers",
-  "category_id": "1234567890",
-  "category": "string",
-  "title": "string",
+  "category_id": "electronics",
+  "category": "Electronics",
+  "title": "Amazon Best Sellers: Best Electronics",
   "results": [
     {
-      "type": "string",
-      "rank": 0,
-      "title": "string",
-      "asin": "string",
-      "url": "https://example.com/...",
-      "image": "https://example.com/...",
-      "stars": 0.0,
-      "total_reviews": 0,
-      "price": "string",
-      "extracted_price": 0.0,
-      "position": 0
+      "type": "bestsellers",
+      "rank": 1,
+      "title": "blink plus plan with monthly auto-renewal",
+      "asin": "B08JHCVHTY",
+      "url": "https://www.amazon.com/Blink-Plus-Plan-monthly-auto-renewal/dp/B08JHCVHTY/ref=zg_bs_g_electronics_d_sccl_1/132-7877621-5424250?psc=1",
+      "image": "https://images-na.ssl-images-amazon.com/images/I/31YHGbJsldL._AC_UL300_SR300,200_.png",
+      "stars": 4.4,
+      "total_reviews": 282717,
+      "price": "$11.99",
+      "extracted_price": 11.99,
+      "position": 1
+    },
+    {
+      "type": "bestsellers",
+      "rank": 2,
+      "title": "Apple AirPods Pro 3 Wireless Earbuds with Active Noise Cancellation | Live Translation, Heart Rate Sensing, Hearing Aid Feature, Bluetooth Headphones, Spatial Audio, USB-C Charging",
+      "asin": "B0FQFB8FMG",
+      "url": "https://www.amazon.com/Apple-Cancellation-Translation-Headphones-High-Fidelity/dp/B0FQFB8FMG/ref=zg_bs_g_electronics_d_sccl_2/132-7877621-5424250?psc=1",
+      "image": "https://images-na.ssl-images-amazon.com/images/I/61solmQSSlL._AC_UL300_SR300,200_.jpg",
+      "stars": 4.5,
+      "total_reviews": 19769,
+      "price": "$149.00",
+      "extracted_price": 149.0,
+      "position": 2
+    },
+    {
+      "type": "bestsellers",
+      "rank": 3,
+      "title": "Apple AirTag (2nd Generation): Tracker for Keychain, Wallet, and More; Locator with Sound; Simple One-Tap Setup with iPhone or iPad; Key Finder with up to 1.5X Precision Finding Range",
+      "asin": "B0GJTFXNRX",
+      "url": "https://www.amazon.com/Apple-AirTag-2nd-Generation-Precision/dp/B0GJTFXNRX/ref=zg_bs_g_electronics_d_sccl_3/132-7877621-5424250?psc=1",
+      "image": "https://images-na.ssl-images-amazon.com/images/I/61Qd9Z9caRL._AC_UL300_SR300,200_.jpg",
+      "stars": 4.6,
+      "total_reviews": 14855,
+      "price": "$4500",
+      "extracted_price": 4500.0,
+      "position": 3
     }
   ],
   "pagination": {
-    "current_page": 0,
-    "total_pages": 0
+    "current_page": 1,
+    "total_pages": 2
   },
   "_metadata": {
     "request_id": "3f6c1a2e-8b4d-4c1e-9a7f-2d5e6b7c8d9e",
@@ -212,17 +254,35 @@ Values are type placeholders from the API's published schema, not real data.
 
 ```json
 {
-  "query": "string",
-  "total_results_parsed": 0,
+  "query": "wireless mouse",
+  "total_results_parsed": 10,
   "results": [
     {
-      "asin": "string",
-      "title": "string",
-      "url": "https://example.com/...",
-      "image": "https://example.com/...",
-      "price": "string",
-      "rating": "string",
-      "reviews_count": "string"
+      "asin": "B07CMS5Q6P",
+      "title": "Logitech G305 Lightspeed Wireless Gaming Mouse, Hero 12K Sensor - Black",
+      "url": "https://www.amazon.com/Logitech-LIGHTSPEED-Wireless-Gaming-Mouse/dp/B07CMS5Q6P/ref=sr_1_1?dib=eyJ2IjoiMSJ9.FNm_Mwa6UD-Hx_ZSsD4FBuntwpFksuSZV0f5mBlqfofs074R3y3-tuvNQyDwAyg6l6-df1JxpPrENP4u2CKOR5UJ7Cc2_iM7C42V9hK-5RNJgToErCT6e-cEHTLXgYlJUWvJluA5XgYRa-ThX_YqJpaUkis-FdrkxRXxKUNFrLbwgRBE5_OXAC191ha-qR6EkEuJG5Vb83b9iGuEIZqnaI_aJ4fK2pZVki4W_r8vW50.pfZUgatbgtARTEMzhwrAmG6sFYsTQmM_ETqSEAAVcd0&dib_tag=se&keywords=wireless+mouse&qid=1797341205&sr=8-1",
+      "image": "https://m.media-amazon.com/images/I/51sg9BLSMTL._AC_UY218_.jpg",
+      "price": "$26.99",
+      "rating": "4.6",
+      "reviews_count": "41.1K"
+    },
+    {
+      "asin": "B004YAVF8I",
+      "title": "Logitech M185 Compact Ambidextrous 2.4 GHz Wireless Mouse - Swift Grey",
+      "url": "https://www.amazon.com/Logitech-Wireless-Mouse-M185-Swift/dp/B004YAVF8I/ref=sr_1_2?dib=eyJ2IjoiMSJ9.FNm_Mwa6UD-Hx_ZSsD4FBuntwpFksuSZV0f5mBlqfofs074R3y3-tuvNQyDwAyg6l6-df1JxpPrENP4u2CKOR5UJ7Cc2_iM7C42V9hK-5RNJgToErCT6e-cEHTLXgYlJUWvJluA5XgYRa-ThX_YqJpaUkis-FdrkxRXxKUNFrLbwgRBE5_OXAC191ha-qR6EkEuJG5Vb83b9iGuEIZqnaI_aJ4fK2pZVki4W_r8vW50.pfZUgatbgtARTEMzhwrAmG6sFYsTQmM_ETqSEAAVcd0&dib_tag=se&keywords=wireless+mouse&qid=1797341205&sr=8-2",
+      "image": "https://m.media-amazon.com/images/I/51WN5aXZWIL._AC_UY218_.jpg",
+      "price": "$12.99",
+      "rating": "4.5",
+      "reviews_count": "46.3K"
+    },
+    {
+      "asin": "B015NBTAOW",
+      "title": "TECKNET Wireless Mouse, 2.4G Ergonomic Computer Mouse, 2600 DPI, Purple",
+      "url": "https://www.amazon.com/TeckNet-Ergonomic-Wireless-Chromebook-Adjustment/dp/B015NBTAOW/ref=sr_1_3?dib=eyJ2IjoiMSJ9.FNm_Mwa6UD-Hx_ZSsD4FBuntwpFksuSZV0f5mBlqfofs074R3y3-tuvNQyDwAyg6l6-df1JxpPrENP4u2CKOR5UJ7Cc2_iM7C42V9hK-5RNJgToErCT6e-cEHTLXgYlJUWvJluA5XgYRa-ThX_YqJpaUkis-FdrkxRXxKUNFrLbwgRBE5_OXAC191ha-qR6EkEuJG5Vb83b9iGuEIZqnaI_aJ4fK2pZVki4W_r8vW50.pfZUgatbgtARTEMzhwrAmG6sFYsTQmM_ETqSEAAVcd0&dib_tag=se&keywords=wireless+mouse&qid=1797341205&sr=8-3",
+      "image": "https://m.media-amazon.com/images/I/71tqvuHgIlL._AC_UY218_.jpg",
+      "price": "$9.98",
+      "rating": "4.5",
+      "reviews_count": "80.3K"
     }
   ],
   "_metadata": {
@@ -267,72 +327,145 @@ Values are type placeholders from the API's published schema, not real data.
 
 ```json
 {
-  "title": "string",
-  "main_title": "string",
-  "location": "string",
-  "search_filter": "string",
-  "product_information": {},
-  "parent_asin": "string",
-  "brand": "string",
-  "brand_url": "https://example.com/...",
-  "price": "string",
-  "price_symbol": "string",
-  "median_price": "string",
-  "median_price_savings_percentage": "string",
+  "title": "Logitech G305 Lightspeed Wireless Gaming Mouse, Hero 12K Sensor - Black",
+  "main_title": "Logitech G305 Lightspeed Wireless Gaming Mouse, Hero 12K Sensor - Black",
+  "location": "Losangeles 90001",
+  "search_filter": "All",
+  "product_information": {
+    "Connectivity Technology": "Bluetooth",
+    "Additional Features": "gaming mouse wireless optical usb programmable lightweight dpi sensor,, laptop pc bluetooth gamer buttons travel compact battery powered accessories hardware office mechanical macro ergonomic cordless desktop rechargeable quiet logitech gaming mouse logitech wireless mouse",
+    "Movement Detection": "Optical",
+    "Button Quantity": "6",
+    "Hand Orientation": "Ambidextrous",
+    "Compatible Devices": "Laptop, Personal Computer",
+    "Operating System": "Microsoft Windows",
+    "Battery Average Life": "250 hours",
+    "Number of Batteries": "1 AA batteries required. (included)",
+    "Hardware Platform": "PC/Mac",
+    "Power Source": "Battery Powered",
+    "Mouse Maximum Sensitivity": "12000 dots_per_inch",
+    "Minimum Required Operating System Version": "Windows 10",
+    "Range": "1.0 meters",
+    "Color": "Black",
+    "Style Name": "Classic",
+    "Pattern": "Mouse",
+    "Theme": "Gaming",
+    "Enclosure Material": "Plastic",
+    "Brand": "Logitech G",
+    "Model Name": "G305 Mouse",
+    "Antenna Location": "Mouse",
+    "Model Number": "910-005280",
+    "Included Components": "mouse, user guide",
+    "Manufacturer": "Logitech",
+    "UPC": "097855137692",
+    "Global Trade Identification Number": "00097855137692",
+    "Item Type Name": "Logitech 910-005280 G305 LIGHTSPEED Wireless Gaming Mouse, Black",
+    "Mfr Part Number": "910-005280",
+    "Warranty Description": "Manufacturer’s warranty can be requested from customer service.",
+    "Best Sellers Rank": "#8 in Video Games ( See Top 100 in Video Games ) #1 in PC Gaming Mice #1 in Mac Gaming Mice",
+    "ASIN": "B07CMS5Q6P",
+    "Customer Reviews": "4.6 4.6 out of 5 stars (41,132) 4.6 out of 5 stars",
+    "Item Weight": "3.36 ounces",
+    "Item Dimensions L x W": "4.59\"L x 2.45\"W",
+    "Unit Count": "1 Count"
+  },
+  "parent_asin": "B0HTMMKF37",
+  "brand": "Logitech G",
+  "brand_url": "/stores/LogitechG/page/0F4BFDF6-CD4A-4A8C-83A2-3104165D740C?lp_asin=B07CMS5Q6P&ref_=ast_bln&store_ref=bl_ast_dp_brandlogo_sto",
+  "price": "$26.99 with 33 percent savings",
+  "price_symbol": "$",
+  "median_price": "$39.99",
+  "median_price_savings_percentage": "-33%",
   "is_prime_exclusive": false,
   "is_frequently_returned": false,
   "is_amazon_choice": false,
-  "number_of_people_bought": "string",
-  "shipping_info": "string",
+  "number_of_people_bought": "10K+ bought in past month",
+  "shipping_info": "FREE delivery Sunday, December 20",
   "delivery": [
-    "string"
+    "FREE delivery Sunday, December 20"
   ],
-  "availability_status": "string",
+  "availability_status": "In Stock",
   "unqualified_buy_box": false,
-  "aplus": false,
-  "previous_price": "string",
+  "aplus": true,
+  "previous_price": "$39.99",
   "is_coupon_exists": false,
-  "main_image": "https://example.com/...",
+  "main_image": "https://m.media-amazon.com/images/I/51sg9BLSMTL._AC_SL1500_.jpg",
   "images_of_specified_asin": [
-    {}
+    "https://m.media-amazon.com/images/I/51sg9BLSMTL._AC_SL1500_.jpg",
+    "https://m.media-amazon.com/images/I/6112vf8qlzL._AC_SL1500_.jpg",
+    "https://m.media-amazon.com/images/I/71DLkBYoxpL._AC_SL1500_.jpg",
+    "https://m.media-amazon.com/images/I/71uI248mm2L._AC_SL1500_.jpg",
+    "https://m.media-amazon.com/images/I/71WTrPoNVbL._AC_SL1500_.jpg"
   ],
   "images": [
-    "https://example.com/..."
+    "https://m.media-amazon.com/images/I/51sg9BLSMTL._AC_SL1500_.jpg",
+    "https://m.media-amazon.com/images/I/6112vf8qlzL._AC_SL1500_.jpg",
+    "https://m.media-amazon.com/images/I/71DLkBYoxpL._AC_SL1500_.jpg",
+    "https://m.media-amazon.com/images/I/71uI248mm2L._AC_SL1500_.jpg",
+    "https://m.media-amazon.com/images/I/71WTrPoNVbL._AC_SL1500_.jpg"
   ],
   "number_of_videos": 0,
   "media_block": [
-    "string"
+    "https://m.media-amazon.com/images/I/31zy93Vq31L._AC_US40_.jpg",
+    "https://m.media-amazon.com/images/I/41VMDnekRYL._AC_US40_.jpg",
+    "https://m.media-amazon.com/images/I/41nEOiMktJL._AC_US40_.jpg",
+    "https://m.media-amazon.com/images/I/41jhuDOzB6L._AC_US40_.jpg",
+    "https://m.media-amazon.com/images/I/416DZbMWLWL._AC_US40_.jpg"
   ],
-  "average_rating": "string",
+  "average_rating": "4.64.6",
   "feature_bullets": [
-    "string"
+    "Ultra-fast LIGHTSPEED wireless technology in this wireless mouse gives you a lag-free gaming experience, delivering incredible responsiveness and reliability with 1 ms report rate for competition-level performance",
+    "G305 wireless computer mouse boasts an incredible 250 hours of continuous gameplay on just 1 AA battery; switch to Endurance mode via Logitech G HUB software and extend battery life up to 9 months",
+    "The durable, compact design with built-in nano receiver storage makes G305 not just a great portable desktop mouse, but also a great laptop travel companion and gaming wireless mouse. Use with a gaming laptop and play anywhere",
+    "The next-generation optical HERO sensor in this gaming mouse delivers incredible performance and up to 10x the power efficiency over previous generations, with 400 IPS precision and up to 12,000 DPI sensitivity",
+    "Wireless does not have to mean heavy. This gaming mouse provides high maneuverability, coming in at only 3.4 oz, thanks to an efficient, lightweight mechanical design and ultra-efficient battery usage"
   ],
-  "total_reviews": "string",
-  "customization_options": {},
-  "merchant_info": {
-    "sold_by": "string",
-    "ships_from": "string"
+  "total_reviews": "41132",
+  "customization_options": {
+    "color": [
+      {
+        "is_selected": false,
+        "value": "Black",
+        "asin": "B07CMS5Q6P"
+      },
+      {
+        "is_selected": false,
+        "value": "White (Pack of 1)",
+        "asin": "B07CMS5Q6N"
+      }
+    ],
+    "size": [],
+    "style": []
   },
-  "sold_by": "string",
-  "purchase_options": [
-    "string"
-  ],
-  "ratings_distribution": {
-    "5_star": "string",
-    "4_star": "string",
-    "3_star": "string",
-    "2_star": "string",
-    "1_star": "string"
-  },
-  "customer_reviews": [
-    {
-      "user_name": "string",
-      "rating": "string",
-      "review_title": "string",
-      "date": "2026-01-01T12:00:00Z",
-      "review_snippet": "string"
+  "merchant_info": "Amazon.com",
+  "sold_by": "Amazon.com",
+  "purchase_options": {
+    "single_offer": {
+      "price": "$26.99 with 33 percent savings",
+      "extracted_price": 26.99,
+      "delivery": [
+        "FREE delivery Sunday, December 20"
+      ],
+      "stock": "In Stock",
+      "features": {
+        "sold_by": {
+          "text": "Amazon.com",
+          "details": {
+            "heading": "Shipper / Seller",
+            "content": "Amazon.com"
+          }
+        },
+        "returns": {
+          "text": "FREE 15-day refund/replacement",
+          "details": {
+            "heading": "Returns"
+          }
+        }
+      }
     }
-  ],
+  },
+  "ratings_distribution": [],
+  "customer_reviews": [],
   "_metadata": {
     "request_id": "3f6c1a2e-8b4d-4c1e-9a7f-2d5e6b7c8d9e",
     "execution_time_ms": 842,
