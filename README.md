@@ -9,8 +9,8 @@ Scrape Amazon with a JSON API. This repo has working Python examples for DataGur
 | API | What it returns | Price | Page |
 | --- | --- | --- | --- |
 | [Amazon Appstore](#amazon-appstore) | Scrape an Amazon Appstore (MAS) app listing for title, price, developer info, permissions, screenshots and technical details. | $0.0012 | [https://dataguru.cc/apis/amazon-appstore/](https://dataguru.cc/apis/amazon-appstore/) |
-| [Amazon Best Sellers](#amazon-best-sellers) | Get the current Amazon Best Sellers ranking for a category, with rank, title, price and rating. | $0.0012 | [https://dataguru.cc/apis/amazon-bestsellers/](https://dataguru.cc/apis/amazon-bestsellers/) |
-| [Amazon Keyword Search](#amazon-keyword-search) | Search Amazon by keyword and get matching products with titles, prices, ratings and review counts. | $0.0012 | [https://dataguru.cc/apis/amazon-keyword-search/](https://dataguru.cc/apis/amazon-keyword-search/) |
+| [Amazon Best Sellers](#amazon-best-sellers) | Get the current Amazon Best Sellers ranking for a category, with rank, title, price and rating. | $0.006 | [https://dataguru.cc/apis/amazon-bestsellers/](https://dataguru.cc/apis/amazon-bestsellers/) |
+| [Amazon Keyword Search](#amazon-keyword-search) | Search Amazon by keyword and get matching products with titles, prices, ratings and review counts. | $0.006 | [https://dataguru.cc/apis/amazon-keyword-search/](https://dataguru.cc/apis/amazon-keyword-search/) |
 | [Amazon Product Search](#amazon-product-search) | Search for products on Amazon with prices, ratings, and reviews. | $0.0012 | [https://dataguru.cc/apis/amazon-products-search/](https://dataguru.cc/apis/amazon-products-search/) |
 
 ## Quick start
@@ -135,7 +135,7 @@ Values are type placeholders from the API's published schema, not real data.
 Get the current Amazon Best Sellers ranking for a category, with rank, title, price and rating.
 
 - Endpoint: `POST https://api.dataguru.cc/api/v1/amazon/bestsellers`
-- Price: $0.0012 per successful request ($1.20 per 1,000)
+- Price: $0.006 per request ($6.00 per 1,000)
 - Rate limit: 60 requests/minute
 - Page and live playground: https://dataguru.cc/apis/amazon-bestsellers/
 - Documentation: https://dataguru.cc/documentation/amazon-bestsellers/
@@ -228,7 +228,7 @@ Values are type placeholders from the API's published schema, not real data.
 Search Amazon by keyword and get matching products with titles, prices, ratings and review counts.
 
 - Endpoint: `POST https://api.dataguru.cc/api/v1/amazon/keyword-search`
-- Price: $0.0012 per successful request ($1.20 per 1,000)
+- Price: $0.006 per request ($6.00 per 1,000)
 - Rate limit: 60 requests/minute
 - Page and live playground: https://dataguru.cc/apis/amazon-keyword-search/
 - Documentation: https://dataguru.cc/documentation/amazon-keyword-search/
