@@ -1,10 +1,10 @@
 """Amazon scraper API: Scrapy spider example.
 
 Runs DataGuru's Amazon APIs and prints the JSON they return:
-  - Amazon Appstore: $0.0012 per successful request ($1.20 per 1,000)
-  - Amazon Best Sellers: $0.006 per request ($6.00 per 1,000)
-  - Amazon Keyword Search: $0.006 per request ($6.00 per 1,000)
-  - Amazon Product Search: $0.0012 per successful request ($1.20 per 1,000)
+  - Amazon Appstore: $0.0008 per successful request ($0.80 per 1,000)
+  - Amazon Best Sellers: $0.0008 per successful request ($0.80 per 1,000)
+  - Amazon Keyword Search: $0.0008 per successful request ($0.80 per 1,000)
+  - Amazon Product Search: $0.0009 per successful request ($0.90 per 1,000)
 
 Setup:
     pip install -r requirements.txt
