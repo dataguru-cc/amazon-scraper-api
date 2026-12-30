@@ -3,8 +3,12 @@
 Runs DataGuru's Amazon APIs and prints the JSON they return:
   - Amazon Appstore: $0.0008 per successful request ($0.80 per 1,000)
   - Amazon Best Sellers: $0.0008 per successful request ($0.80 per 1,000)
+  - Amazon Category Directory: $0.0008 per successful request ($0.80 per 1,000)
+  - Amazon Category Listings: $0.0008 per successful request ($0.80 per 1,000)
   - Amazon Keyword Search: $0.0008 per successful request ($0.80 per 1,000)
   - Amazon Product Details: $0.003 per successful request ($3.00 per 1,000)
+  - Amazon Seller Listings: $0.0008 per successful request ($0.80 per 1,000)
+  - Amazon Today's Deals: $0.0008 per successful request ($0.80 per 1,000)
 
 Setup:
     pip install -r requirements.txt
@@ -36,6 +40,20 @@ def amazon_bestsellers(dg):
     )
 
 
+def amazon_category_directory(dg):
+    """Amazon Category Directory: Get the Amazon department directory with names, slugs, Best Sellers URLs, and browse node ids where Amazon links them."""
+    return dg.call("amazon-category-directory")
+
+
+def amazon_category_listings(dg):
+    """Amazon Category Listings: List the products Amazon features on a category page from a browse node id or category URL, with ASINs, titles, prices, ratings, images and product URLs."""
+    return dg.call(
+        "amazon-category-listings",
+        category="172282",
+        limit=10,
+    )
+
+
 def amazon_keyword_search(dg):
     """Amazon Keyword Search: Search Amazon by keyword and get matching products with titles, prices, ratings and review counts."""
     return dg.call(
@@ -52,13 +70,34 @@ def amazon_products_search(dg):
     )
 
 
+def amazon_shop_listings(dg):
+    """Amazon Seller Listings: Get products sold by an Amazon seller from a seller id or seller storefront URL, with ASINs, titles, prices, ratings, images, and product URLs."""
+    return dg.call(
+        "amazon-shop-listings",
+        shop="ATVPDKIKX0DER",
+        limit=10,
+    )
+
+
+def amazon_todays_deals(dg):
+    """Amazon Today's Deals: Get current Amazon Today's Deals, including deal price, list price, discount, badge, ASINs, titles, images and product URLs."""
+    return dg.call(
+        "amazon-todays-deals",
+        limit=10,
+    )
+
+
 EXAMPLES = {
     "amazon-appstore": amazon_appstore,
     "amazon-bestsellers": amazon_bestsellers,
+    "amazon-category-directory": amazon_category_directory,
+    "amazon-category-listings": amazon_category_listings,
     "amazon-keyword-search": amazon_keyword_search,
     "amazon-products-search": amazon_products_search,
+    "amazon-shop-listings": amazon_shop_listings,
+    "amazon-todays-deals": amazon_todays_deals,
 }
-DEFAULT = ['amazon-appstore', 'amazon-bestsellers', 'amazon-keyword-search', 'amazon-products-search']
+DEFAULT = ['amazon-appstore', 'amazon-bestsellers', 'amazon-category-directory', 'amazon-category-listings', 'amazon-keyword-search', 'amazon-products-search', 'amazon-shop-listings', 'amazon-todays-deals']
 
 
 def main(names):

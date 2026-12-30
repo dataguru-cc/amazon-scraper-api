@@ -3,8 +3,12 @@
 Runs DataGuru's Amazon APIs and prints the JSON they return:
   - Amazon Appstore: $0.0008 per successful request ($0.80 per 1,000)
   - Amazon Best Sellers: $0.0008 per successful request ($0.80 per 1,000)
+  - Amazon Category Directory: $0.0008 per successful request ($0.80 per 1,000)
+  - Amazon Category Listings: $0.0008 per successful request ($0.80 per 1,000)
   - Amazon Keyword Search: $0.0008 per successful request ($0.80 per 1,000)
   - Amazon Product Details: $0.003 per successful request ($3.00 per 1,000)
+  - Amazon Seller Listings: $0.0008 per successful request ($0.80 per 1,000)
+  - Amazon Today's Deals: $0.0008 per successful request ($0.80 per 1,000)
 
 Setup:
     pip install -r requirements.txt
@@ -41,6 +45,23 @@ CALLS = {
             "category": "electronics"
         }
     },
+    "amazon-category-directory": {
+        "name": "Amazon Category Directory",
+        "method": "POST",
+        "url": "https://api.dataguru.cc/api/v1/amazon/categories",
+        "query": {},
+        "body": {}
+    },
+    "amazon-category-listings": {
+        "name": "Amazon Category Listings",
+        "method": "POST",
+        "url": "https://api.dataguru.cc/api/v1/amazon/categories/listings",
+        "query": {},
+        "body": {
+            "category": "172282",
+            "limit": 10
+        }
+    },
     "amazon-keyword-search": {
         "name": "Amazon Keyword Search",
         "method": "POST",
@@ -57,6 +78,25 @@ CALLS = {
         "query": {},
         "body": {
             "product_url": "https://www.amazon.com/Logitech-Wireless-Mouse-M185-Swift/dp/B004YAVF8I/ref=sr_1_1?dib=eyJ2IjoiMSJ9.0P4JRjoVwDFJUHZ3_u9cSo_V4-jIdvCoPNXHypowr5O9-zUqgykAycFSZ1yfRT88jlFn4I084fPzsvDCu0IIMVLziVY368NBA1lGyKAG7hK4bl34clMOuh4MSmZh1OF8Ip0pwslRtJrG7vwSpfCydTgUSDAKCUl_lgsrS1EhXRI_FeyTegbQVdeGq-hnR60SSn3TKwn1mEz5ibY2uAXFrJPTxlq-9O_KJYeij8xc7Rk.JoAR_4SslfT9bcafqePe5JVvppGjTf-wNvteZBPWUDQ&dib_tag=se&keywords=wireless+mouse&qid=1795005554&sr=8-1"
+        }
+    },
+    "amazon-shop-listings": {
+        "name": "Amazon Seller Listings",
+        "method": "POST",
+        "url": "https://api.dataguru.cc/api/v1/amazon/shops/listings",
+        "query": {},
+        "body": {
+            "shop": "ATVPDKIKX0DER",
+            "limit": 10
+        }
+    },
+    "amazon-todays-deals": {
+        "name": "Amazon Today's Deals",
+        "method": "POST",
+        "url": "https://api.dataguru.cc/api/v1/amazon/deals",
+        "query": {},
+        "body": {
+            "limit": 10
         }
     }
 }

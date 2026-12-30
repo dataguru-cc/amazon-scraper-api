@@ -1,6 +1,6 @@
 # Amazon Scraper API
 
-Scrape Amazon with a JSON API. This repo has working Python examples for DataGuru's Amazon scraper APIs: Amazon Appstore, Amazon Best Sellers, Amazon Keyword Search and Amazon Product Details.
+Scrape Amazon with a JSON API. This repo has working Python examples for DataGuru's Amazon scraper APIs: Amazon Appstore, Amazon Best Sellers, Amazon Category Directory, Amazon Category Listings, Amazon Keyword Search, Amazon Product Details, Amazon Seller Listings and Amazon Today's Deals.
 
 [DataGuru](https://dataguru.cc) runs the scraping, proxies, retries and parsing, and returns clean JSON. You pay only for successful requests, from $0.0008 per request, out of a prepaid balance: no subscription. New accounts get $1.00 of free credit.
 
@@ -10,8 +10,12 @@ Scrape Amazon with a JSON API. This repo has working Python examples for DataGur
 | --- | --- | --- | --- |
 | [Amazon Appstore](#amazon-appstore) | Scrape an Amazon Appstore (MAS) app listing for title, price, developer info, permissions, screenshots and technical details. | $0.0008 | [https://dataguru.cc/apis/amazon-appstore/](https://dataguru.cc/apis/amazon-appstore/) |
 | [Amazon Best Sellers](#amazon-best-sellers) | Get the current Amazon Best Sellers ranking for a category, with rank, title, price and rating. | $0.0008 | [https://dataguru.cc/apis/amazon-bestsellers/](https://dataguru.cc/apis/amazon-bestsellers/) |
+| [Amazon Category Directory](#amazon-category-directory) | Get the Amazon department directory with names, slugs, Best Sellers URLs, and browse node ids where Amazon links them. | $0.0008 | [https://dataguru.cc/apis/amazon-category-directory/](https://dataguru.cc/apis/amazon-category-directory/) |
+| [Amazon Category Listings](#amazon-category-listings) | List the products Amazon features on a category page from a browse node id or category URL, with ASINs, titles, prices, ratings, images and product URLs. | $0.0008 | [https://dataguru.cc/apis/amazon-category-listings/](https://dataguru.cc/apis/amazon-category-listings/) |
 | [Amazon Keyword Search](#amazon-keyword-search) | Search Amazon by keyword and get matching products with titles, prices, ratings and review counts. | $0.0008 | [https://dataguru.cc/apis/amazon-keyword-search/](https://dataguru.cc/apis/amazon-keyword-search/) |
 | [Amazon Product Details](#amazon-product-details) | Get product details from an Amazon product URL, including price, availability, ratings, reviews, images and seller. | $0.003 | [https://dataguru.cc/apis/amazon-products-search/](https://dataguru.cc/apis/amazon-products-search/) |
+| [Amazon Seller Listings](#amazon-seller-listings) | Get products sold by an Amazon seller from a seller id or seller storefront URL, with ASINs, titles, prices, ratings, images, and product URLs. | $0.0008 | [https://dataguru.cc/apis/amazon-shop-listings/](https://dataguru.cc/apis/amazon-shop-listings/) |
+| [Amazon Today's Deals](#amazon-today-s-deals) | Get current Amazon Today's Deals, including deal price, list price, discount, badge, ASINs, titles, images and product URLs. | $0.0008 | [https://dataguru.cc/apis/amazon-todays-deals/](https://dataguru.cc/apis/amazon-todays-deals/) |
 
 ## Quick start
 
@@ -28,7 +32,7 @@ python examples/sdk_example.py amazon-appstore
 
 ## Examples
 
-Every example covers all 4 Amazon APIs. Pass an API name to run just one; with no name each script runs them all, and each call is billed at the price above.
+Every example covers all 8 Amazon APIs. Pass an API name to run just one; with no name each script runs them all, and each call is billed at the price above.
 
 | File | Style | Run |
 | --- | --- | --- |
@@ -214,6 +218,122 @@ Values are type placeholders from the API's published schema, not real data.
     "request_id": "3f6c1a2e-8b4d-4c1e-9a7f-2d5e6b7c8d9e",
     "execution_time_ms": 842,
     "endpoint": "Amazon Best Sellers",
+    "mode": "live",
+    "format": "json",
+    "timestamp": "2026-01-01T12:00:00+00:00"
+  }
+}
+```
+
+</details>
+
+### Amazon Category Directory
+
+Get the Amazon department directory with names, slugs, Best Sellers URLs, and browse node ids where Amazon links them.
+
+- Endpoint: `POST https://api.dataguru.cc/api/v1/amazon/categories`
+- Price: $0.0008 per successful request ($0.80 per 1,000)
+- Rate limit: 100 requests/minute
+- Page and live playground: https://dataguru.cc/apis/amazon-category-directory/
+- Documentation: https://dataguru.cc/documentation/amazon-category-directory/
+
+No parameters.
+
+**Response fields:** `location`, `source_url`, `returned_results`, `categories`, `error`, plus `_metadata`
+
+```bash
+curl -X POST "https://api.dataguru.cc/api/v1/amazon/categories" \
+  -H "Authorization: Api-Key $DATAGURU_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{}'
+```
+
+<details><summary>Response schema</summary>
+
+Values are type placeholders from the API's published schema, not real data.
+
+```json
+{
+  "location": "string",
+  "source_url": "https://example.com/...",
+  "returned_results": 0,
+  "categories": [
+    {
+      "name": "string",
+      "slug": "string",
+      "node_id": "1234567890",
+      "url": "https://example.com/...",
+      "category_url": "https://example.com/...",
+      "bestsellers_url": "https://example.com/..."
+    }
+  ],
+  "error": "string",
+  "_metadata": {
+    "request_id": "3f6c1a2e-8b4d-4c1e-9a7f-2d5e6b7c8d9e",
+    "execution_time_ms": 842,
+    "endpoint": "Amazon Category Directory",
+    "mode": "live",
+    "format": "json",
+    "timestamp": "2026-01-01T12:00:00+00:00"
+  }
+}
+```
+
+</details>
+
+### Amazon Category Listings
+
+List the products Amazon features on a category page from a browse node id or category URL, with ASINs, titles, prices, ratings, images and product URLs.
+
+- Endpoint: `POST https://api.dataguru.cc/api/v1/amazon/categories/listings`
+- Price: $0.0008 per successful request ($0.80 per 1,000)
+- Rate limit: 100 requests/minute
+- Page and live playground: https://dataguru.cc/apis/amazon-category-listings/
+- Documentation: https://dataguru.cc/documentation/amazon-category-listings/
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `category` | string | yes | Browse node id (e.g. 172282) or amazon.com category URL such as https://www.amazon.com/gp/browse.html?node=172282. |
+| `limit` | integer | no | Maximum number of products to return (1-50). Default: `10`. |
+
+**Response fields:** `category_id`, `node_id`, `name`, `category_url`, `returned_results`, `results`, `error`, plus `_metadata`
+
+```bash
+curl -X POST "https://api.dataguru.cc/api/v1/amazon/categories/listings" \
+  -H "Authorization: Api-Key $DATAGURU_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"category": "172282", "limit": 10}'
+```
+
+<details><summary>Response schema</summary>
+
+Values are type placeholders from the API's published schema, not real data.
+
+```json
+{
+  "category_id": "1234567890",
+  "node_id": "1234567890",
+  "name": "string",
+  "category_url": "https://example.com/...",
+  "returned_results": 0,
+  "results": [
+    {
+      "position": 0,
+      "asin": "string",
+      "title": "string",
+      "url": "https://example.com/...",
+      "image": "string",
+      "price": "string",
+      "list_price": "string",
+      "rating": "string",
+      "reviews_count": "string"
+    }
+  ],
+  "error": "string",
+  "_metadata": {
+    "request_id": "3f6c1a2e-8b4d-4c1e-9a7f-2d5e6b7c8d9e",
+    "execution_time_ms": 842,
+    "endpoint": "Amazon Category Listings",
     "mode": "live",
     "format": "json",
     "timestamp": "2026-01-01T12:00:00+00:00"
@@ -470,6 +590,130 @@ Values are type placeholders from the API's published schema, not real data.
     "request_id": "3f6c1a2e-8b4d-4c1e-9a7f-2d5e6b7c8d9e",
     "execution_time_ms": 842,
     "endpoint": "Amazon Product Details",
+    "mode": "live",
+    "format": "json",
+    "timestamp": "2026-01-01T12:00:00+00:00"
+  }
+}
+```
+
+</details>
+
+### Amazon Seller Listings
+
+Get products sold by an Amazon seller from a seller id or seller storefront URL, with ASINs, titles, prices, ratings, images, and product URLs.
+
+- Endpoint: `POST https://api.dataguru.cc/api/v1/amazon/shops/listings`
+- Price: $0.0008 per successful request ($0.80 per 1,000)
+- Rate limit: 100 requests/minute
+- Page and live playground: https://dataguru.cc/apis/amazon-shop-listings/
+- Documentation: https://dataguru.cc/documentation/amazon-shop-listings/
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `limit` | integer | no | Maximum number of products to return (1-48). Default: `10`. |
+| `shop` | string | yes | Amazon seller id or storefront URL such as https://www.amazon.com/s?me=ATVPDKIKX0DER. |
+
+**Response fields:** `seller_id`, `shop_id`, `shop_name`, `shop_url`, `returned_results`, `results`, `error`, plus `_metadata`
+
+```bash
+curl -X POST "https://api.dataguru.cc/api/v1/amazon/shops/listings" \
+  -H "Authorization: Api-Key $DATAGURU_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"shop": "ATVPDKIKX0DER", "limit": 10}'
+```
+
+<details><summary>Response schema</summary>
+
+Values are type placeholders from the API's published schema, not real data.
+
+```json
+{
+  "seller_id": "1234567890",
+  "shop_id": "1234567890",
+  "shop_name": "string",
+  "shop_url": "https://example.com/...",
+  "returned_results": 0,
+  "results": [
+    {
+      "position": 0,
+      "asin": "string",
+      "title": "string",
+      "url": "https://example.com/...",
+      "image": "string",
+      "price": "string",
+      "rating": "string",
+      "reviews_count": "string"
+    }
+  ],
+  "error": "string",
+  "_metadata": {
+    "request_id": "3f6c1a2e-8b4d-4c1e-9a7f-2d5e6b7c8d9e",
+    "execution_time_ms": 842,
+    "endpoint": "Amazon Seller Listings",
+    "mode": "live",
+    "format": "json",
+    "timestamp": "2026-01-01T12:00:00+00:00"
+  }
+}
+```
+
+</details>
+
+### Amazon Today's Deals
+
+Get current Amazon Today's Deals, including deal price, list price, discount, badge, ASINs, titles, images and product URLs.
+
+- Endpoint: `POST https://api.dataguru.cc/api/v1/amazon/deals`
+- Price: $0.0008 per successful request ($0.80 per 1,000)
+- Rate limit: 100 requests/minute
+- Page and live playground: https://dataguru.cc/apis/amazon-todays-deals/
+- Documentation: https://dataguru.cc/documentation/amazon-todays-deals/
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `limit` | integer | no | Maximum number of deals to return (1-50). Default: `10`. |
+
+**Response fields:** `collection`, `event_name`, `source_url`, `returned_results`, `results`, `error`, plus `_metadata`
+
+```bash
+curl -X POST "https://api.dataguru.cc/api/v1/amazon/deals" \
+  -H "Authorization: Api-Key $DATAGURU_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"limit": 10}'
+```
+
+<details><summary>Response schema</summary>
+
+Values are type placeholders from the API's published schema, not real data.
+
+```json
+{
+  "collection": "string",
+  "event_name": "string",
+  "source_url": "https://example.com/...",
+  "returned_results": 0,
+  "results": [
+    {
+      "position": 0,
+      "asin": "string",
+      "deal_id": "1234567890",
+      "title": "string",
+      "url": "https://example.com/...",
+      "image": "string",
+      "price": "string",
+      "list_price": "string",
+      "discount": "string",
+      "deal_badge": "string",
+      "rating": "string",
+      "reviews_count": "string"
+    }
+  ],
+  "error": "string",
+  "_metadata": {
+    "request_id": "3f6c1a2e-8b4d-4c1e-9a7f-2d5e6b7c8d9e",
+    "execution_time_ms": 842,
+    "endpoint": "Amazon Today's Deals",
     "mode": "live",
     "format": "json",
     "timestamp": "2026-01-01T12:00:00+00:00"
